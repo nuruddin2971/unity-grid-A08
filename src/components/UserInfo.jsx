@@ -23,7 +23,7 @@ const UserInfo = () => {
           href="/login"
           className="px-4 py-2 text-sm font-medium rounded-lg text-white bg-[#4F39F6] hover:bg-[#4F39F6]/90 shadow-sm transition-all"
         >
-          Log in
+          Login
         </Link>
         <Link
           href="/signup"

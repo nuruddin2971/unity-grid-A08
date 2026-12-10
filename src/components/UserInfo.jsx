@@ -17,10 +17,10 @@ const UserInfo = () => {
   const handleSignout = async () => {
     const { error } = await authClient.signOut();
     if (error) {
-      toast.error("Failed to Sign Out!");
+      toast.error("Failed to Logout!");
       return;
     }
-    toast.success("Successfully Sign Out!");
+    toast.success("Successfully Logout!");
   };
 
   return (

@@ -100,7 +100,11 @@ const SignUpPage = () => {
           </p>
         </div>
 
-        <form onSubmit={onSubmit} noValidate className="space-y-3.5 sm:space-y-4">
+        <form
+          onSubmit={onSubmit}
+          noValidate
+          className="space-y-3.5 sm:space-y-4"
+        >
           {/* Name */}
           <div className="form-control">
             <label className="label py-1">

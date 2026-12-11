@@ -7,6 +7,9 @@ import Image from "next/image";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
 import { usePathname } from "next/navigation";
+import CreateEventPage from "@/app/create-event/page";
+import ManageEventsPage from "@/app/manage-events/page";
+import JoinedEventsPage from "@/app/joined-events/page";
 
 const UserInfo = () => {
   const pathname = usePathname;
@@ -91,7 +94,7 @@ const UserInfo = () => {
                   href="/create-event"
                   className="text-sm font-medium text-base-content hover:text-[#4F39F6]"
                 >
-                  Create Event
+                  <CreateEventPage></CreateEventPage>
                 </Link>
               </li>
               <li>
@@ -99,7 +102,7 @@ const UserInfo = () => {
                   href="/manage-events"
                   className="text-sm font-medium text-base-content hover:text-[#4F39F6]"
                 >
-                  Manage Events
+                  <ManageEventsPage></ManageEventsPage>
                 </Link>
               </li>
               <li>
@@ -107,7 +110,7 @@ const UserInfo = () => {
                   href="/joined-events"
                   className="text-sm font-medium text-base-content hover:text-[#4F39F6]"
                 >
-                  Joined Events
+                  <JoinedEventsPage></JoinedEventsPage>
                 </Link>
               </li>
             </ul>

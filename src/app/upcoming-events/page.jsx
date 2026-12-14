@@ -2,15 +2,14 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-const API_URL = process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8000";
+export const dynamic = "force-dynamic";
+const API_URL = process.env.NEXT_PUBLIC_SERVER_URL;
 
 const UpcomingEventsPage = async () => {
   let upcomingEvents = [];
 
   try {
-    const res = await fetch(`${API_URL}/create-event`, {
-      cache: "no-store",
-    });
+    const res = await fetch(`${API_URL}/create-event`);
 
     if (res.ok) {
       const data = await res.json();

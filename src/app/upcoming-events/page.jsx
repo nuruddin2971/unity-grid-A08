@@ -1,13 +1,12 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 const UpcomingEventsPage = async () => {
   let upcomingEvents = [];
 
   try {
-    const res = await fetch("http://localhost:8000/create-event", {
-      cache: "no-store",
-    });
+    const res = await fetch("http://localhost:8000/create-event");
 
     if (res.ok) {
       const data = await res.json();
@@ -49,10 +48,11 @@ const UpcomingEventsPage = async () => {
               >
                 <figure className="h-48 w-full bg-base-300">
                   {event.thumbnailUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <Image
                       src={event.thumbnailUrl}
                       alt={event.title}
+                      width={100}
+                      height={100}
                       className="h-full w-full object-cover"
                     />
                   ) : (

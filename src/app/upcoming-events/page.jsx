@@ -2,11 +2,15 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 
+const API_URL = process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8000";
+
 const UpcomingEventsPage = async () => {
   let upcomingEvents = [];
 
   try {
-    const res = await fetch("http://localhost:8000/create-event");
+    const res = await fetch(`${API_URL}/create-event`, {
+      cache: "no-store",
+    });
 
     if (res.ok) {
       const data = await res.json();
@@ -53,7 +57,6 @@ const UpcomingEventsPage = async () => {
                       alt={event.title}
                       width={100}
                       height={100}
-                      className="h-full w-full object-cover"
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center text-sm text-base-content/60">

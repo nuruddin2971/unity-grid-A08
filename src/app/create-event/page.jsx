@@ -232,6 +232,22 @@ const CreateEventPage = () => {
               />
             </div>
 
+            {/* Creator Email */}
+            <div>
+              <label className="block text-sm font-medium mb-2">
+                Creator Email
+              </label>
+              <input
+                type="email"
+                value={
+                  user?.email || (isPending ? "Loading..." : "Not logged in")
+                }
+                readOnly
+                disabled
+                className="input input-bordered w-full rounded-xl bg-base-100/70 cursor-not-allowed"
+              />
+            </div>
+
             {/* Action Buttons */}
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-end gap-3">
               <button

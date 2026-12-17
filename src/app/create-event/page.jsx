@@ -3,37 +3,33 @@ import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
+import toast from "react-hot-toast";
+
+const initialForm = {
+  title: "",
+  eventType: "Cleaning",
+  eventDate: "",
+  location: "",
+  thumbnailUrl: "",
+  description: "",
+};
 
 const CreateEventPage = () => {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
-  const [form, setForm] = useState({
-    title: "",
-    eventType: "Cleaning",
-    eventDate: "",
-    location: "",
-    thumbnailUrl: "",
-    description: "",
-  });
-
+  const [form, setForm] = useState(initialForm);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
 
   const handleChange = (e) => {
-    setError("");
-    setSuccess("");
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    setError("");
-    setSuccess("");
 
     if (!user?.email) {
-      setError("You must be logged in to create an event");
+      toast.error("You must be logged in to create an event.");
       return;
     }
 
@@ -44,16 +40,18 @@ const CreateEventPage = () => {
       !form.thumbnailUrl.trim() ||
       !form.description.trim()
     ) {
-      setError("Please fill in all required fields.");
+      toast.error("Please fill in all required fields.");
       return;
     }
 
     if (new Date(form.eventDate) <= new Date()) {
-      setError("Event date must be in the future.");
+      toast.error("Event date must be in the future.");
       return;
     }
 
     setLoading(true);
+    const toastId = toast.loading("Publishing your event...");
+
     try {
       const payload = {
         title: form.title.trim(),
@@ -65,6 +63,7 @@ const CreateEventPage = () => {
         creatorEmail: user.email,
         createdAt: new Date().toISOString(),
       };
+
       const res = await fetch("http://localhost:8000/create-event", {
         method: "POST",
         headers: {
@@ -72,25 +71,23 @@ const CreateEventPage = () => {
         },
         body: JSON.stringify(payload),
       });
+
       const data = await res.json();
+
       if (!res.ok || !data.insertedId) {
         throw new Error(data.message || "Failed to create event.");
       }
-      setSuccess("Event created successfully! Redirecting...");
-      setForm({
-        title: "",
-        eventType: "Cleaning",
-        eventDate: "",
-        location: "",
-        thumbnailUrl: "",
-        description: "",
-      });
+
+      // Replace the loading toast with a success toast
+      toast.success("Event created successfully!", { id: toastId });
+      setForm(initialForm);
 
       setTimeout(() => {
         router.push("/upcoming-events");
-      }, 1200);
+      }, 1000);
     } catch (err) {
-      setError(err.message || "Something went wrong.");
+      // Replace the loading toast with an error toast
+      toast.error(err.message || "Something went wrong.", { id: toastId });
     } finally {
       setLoading(false);
     }
@@ -109,13 +106,14 @@ const CreateEventPage = () => {
             <span>Back to home</span>
           </Link>
         </div>
+
         {/* Page Header */}
         <div className="mb-8">
           <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#4F39F6]/10 text-[#4F39F6] mb-3">
             Community Initiative
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-            CreateEventPage
+            Create Event
           </h2>
           <p className="mt-2 text-sm sm:text-base text-base-content/70">
             Share a local cleanup, tree plantation, donation drive, or social
@@ -125,17 +123,6 @@ const CreateEventPage = () => {
 
         {/* Form Card UI */}
         <div className="bg-base-200/50 border border-base-300 rounded-2xl p-6 sm:p-8 shadow-sm">
-          {error && (
-            <div className="mb-5 rounded-xl bg-error/15 px-4 py-3 text-sm font-medium text-error">
-              {error}
-            </div>
-          )}
-
-          {success && (
-            <div className="mb-5 rounded-xl bg-success/15 px-4 py-3 text-sm font-medium text-success">
-              {success}
-            </div>
-          )}
           <form onSubmit={onSubmit} className="space-y-6">
             {/* Event Title */}
             <div>
@@ -251,17 +238,8 @@ const CreateEventPage = () => {
             {/* Action Buttons */}
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-end gap-3">
               <button
-                type="reset"
-                onClick={() =>
-                  setForm({
-                    title: "",
-                    eventType: "Cleaning",
-                    eventDate: "",
-                    location: "",
-                    thumbnailUrl: "",
-                    description: "",
-                  })
-                }
+                type="button"
+                onClick={() => setForm(initialForm)}
                 className="btn btn-ghost w-full sm:w-auto rounded-xl"
               >
                 Clear Form

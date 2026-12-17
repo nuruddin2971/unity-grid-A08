@@ -116,7 +116,7 @@ const EventsList = async () => {
               </span>
 
               <Link
-                href={`/events/${event._id}`}
+                href={`/viewEvent/${event._id}`}
                 className="btn btn-sm bg-[#4F39F6] hover:bg-[#4F39F6]/90 text-white border-none rounded-lg"
               >
                 View Event

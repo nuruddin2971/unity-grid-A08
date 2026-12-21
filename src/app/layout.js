@@ -2,6 +2,7 @@ import { Noto_Serif_Bengali } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import { Toaster } from "react-hot-toast";
+import Footer from "@/components/Footer";
 
 const notoSerifBengali = Noto_Serif_Bengali({
   subsets: ["latin", "bengali"],
@@ -22,7 +23,7 @@ export default function RootLayout({ children }) {
         <Navbar></Navbar>
         {children}
         <Toaster />
-        <div>Footer</div>
+        <Footer></Footer>
       </body>
     </html>
   );

@@ -9,12 +9,12 @@ import JoinEventButton from "@/components/JoinEventButton";
 const API_URL = process.env.NEXT_PUBLIC_SERVER_URL;
 
 const EventSkeleton = () => (
-  <div className="max-w-4xl mx-auto rounded-3xl border border-base-300 bg-base-100 overflow-hidden shadow-sm animate-pulse">
-    <div className="h-64 sm:h-80 w-full bg-base-300" />
-    <div className="p-6 sm:p-8 space-y-4">
-      <div className="h-7 w-2/3 bg-base-300 rounded" />
-      <div className="h-4 w-3/4 bg-base-300 rounded" />
-      <div className="h-16 w-full bg-base-300 rounded" />
+  <div className="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm animate-pulse dark:border-slate-800 dark:bg-slate-900/90">
+    <div className="h-64 w-full bg-slate-200 sm:h-80 dark:bg-slate-800" />
+    <div className="space-y-4 p-6 sm:p-8">
+      <div className="h-7 w-2/3 rounded bg-slate-200 dark:bg-slate-800" />
+      <div className="h-4 w-3/4 rounded bg-slate-200 dark:bg-slate-800" />
+      <div className="h-16 w-full rounded bg-slate-200 dark:bg-slate-800" />
     </div>
   </div>
 );
@@ -23,14 +23,12 @@ const EventDetails = async ({ params }) => {
   await connection();
   const { viewEventId } = await params;
 
-  const res = await fetch(`${API_URL}/events/${viewEventId}`, {
-    cache: "no-store",
-  });
+  const res = await fetch(`${API_URL}/events/${viewEventId}`);
 
   if (!res.ok) {
     return (
-      <div className="max-w-4xl mx-auto alert bg-base-200 border border-base-300 rounded-2xl">
-        <span>Event not found.</span>
+      <div className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+        Event not found.
       </div>
     );
   }
@@ -46,8 +44,8 @@ const EventDetails = async ({ params }) => {
     !!userEmail && (membersList.includes(userEmail) || creator === userEmail);
 
   return (
-    <article className="max-w-4xl mx-auto rounded-3xl border border-base-300 bg-base-100 overflow-hidden shadow-sm">
-      <figure className="relative h-64 sm:h-80 lg:h-[380px] w-full bg-gradient-to-r from-[#1e1b4b] via-[#312e81] to-[#4f39f6] overflow-hidden">
+    <article className="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900/90">
+      <figure className="relative h-64 w-full overflow-hidden bg-gradient-to-r from-[#1e1b4b] via-[#312e81] to-[#4f39f6] sm:h-80 lg:h-[380px]">
         {event?.thumbnailUrl ? (
           <Image
             src={event.thumbnailUrl}
@@ -63,7 +61,7 @@ const EventDetails = async ({ params }) => {
         )}
 
         <div className="absolute top-4 left-4">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-base-100 text-base-content text-xs font-semibold shadow-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-slate-900 shadow-sm backdrop-blur-sm dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-100">
             <span>📖</span>
             <span>{event?.eventType || "Event"}</span>
           </span>
@@ -71,11 +69,11 @@ const EventDetails = async ({ params }) => {
       </figure>
 
       <div className="p-6 sm:p-8">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-base-content">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
           {event?.title}
         </h1>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-base-content/70">
+        <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-600 sm:text-sm dark:text-slate-400">
           <span className="inline-flex items-center gap-1.5">
             <span>✉️</span>
             <span>Creator: {creator}</span>
@@ -104,8 +102,8 @@ const EventDetails = async ({ params }) => {
           )}
         </div>
 
-        <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-base-300">
-          <p className="text-sm text-base-content/75 leading-relaxed max-w-2xl">
+        <div className="mt-6 flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center dark:border-slate-800">
+          <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             {event?.description ||
               "Join this event to participate, share resources, and connect with community members."}
           </p>
@@ -118,13 +116,13 @@ const EventDetails = async ({ params }) => {
         </div>
 
         <div className="mt-6">
-          <h3 className="text-sm font-bold text-base-content mb-3">
+          <h3 className="mb-3 text-sm font-bold text-slate-900 dark:text-white">
             Members ({totalMembers})
           </h3>
 
           <div className="flex flex-wrap gap-2.5">
             {creator && (
-              <span className="px-3.5 py-1.5 rounded-lg bg-base-200 border border-base-300 text-xs font-medium text-base-content/85">
+              <span className="rounded-lg border border-slate-200 bg-slate-100 px-3.5 py-1.5 text-xs font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200">
                 {creator} (Creator)
               </span>
             )}
@@ -132,14 +130,16 @@ const EventDetails = async ({ params }) => {
             {membersList.map((memberEmail, idx) => (
               <span
                 key={memberEmail || idx}
-                className="px-3.5 py-1.5 rounded-lg bg-base-200 border border-base-300 text-xs font-medium text-base-content/85"
+                className="rounded-lg border border-slate-200 bg-slate-100 px-3.5 py-1.5 text-xs font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200"
               >
                 {memberEmail}
               </span>
             ))}
 
             {!creator && membersList.length === 0 && (
-              <span className="text-xs text-base-content/60">No members yet.</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400">
+                No members yet.
+              </span>
             )}
           </div>
         </div>
@@ -150,11 +150,11 @@ const EventDetails = async ({ params }) => {
 
 const ViewEventPage = ({ params }) => {
   return (
-    <section className="min-h-screen bg-base-200/40 text-base-content py-10 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto mb-5">
+    <section className="min-h-screen bg-slate-50 px-4 py-10 text-slate-900 transition-colors sm:px-6 lg:px-8 dark:bg-slate-950 dark:text-slate-100">
+      <div className="mx-auto mb-5 max-w-4xl">
         <Link
           href="/upcoming-events"
-          className="inline-flex items-center gap-2 text-sm font-medium text-base-content/75 hover:text-[#4F39F6] transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition-colors hover:text-[#4F39F6] dark:text-slate-400 dark:hover:text-indigo-400"
         >
           <span aria-hidden="true">&larr;</span>
           <span>Back</span>

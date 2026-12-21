@@ -44,92 +44,84 @@ const LoginPage = () => {
   };
 
   const handleGoogleSignIn = async () => {
-    const data = await authClient.signIn.social({
+    await authClient.signIn.social({
       provider: "google",
     });
   };
 
   return (
-    <main className="min-h-screen bg-base-200 flex flex-col items-center justify-center px-4 py-10">
-     
-      <div className="flex items-center gap-2.5 mb-6">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#4F39F6] to-indigo-400 flex items-center justify-center text-white font-bold shadow-md">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-10 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
+      {/* Brand Header (Matches Navbar Logo Style & Size) */}
+      <Link href="/" className="group mb-6 flex items-center gap-2.5">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-[#4F39F6] to-indigo-400 font-bold text-white shadow-md">
           UG
         </div>
-        <span className="font-extrabold text-xl tracking-tight text-base-content">
+        <span className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           unity-grid
         </span>
-      </div>
+      </Link>
 
-     
-      <div className="w-full max-w-md bg-base-100 border border-base-300 rounded-2xl shadow-lg p-6 sm:p-8">
+      {/* Login Card */}
+      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8 dark:border-slate-800 dark:bg-slate-900/90">
         <div className="mb-6 text-center">
-          <h1 className="text-2xl font-bold text-base-content">Welcome back</h1>
-          <p className="text-sm text-base-content/70 mt-1">
+          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Welcome back
+          </h1>
+          <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
             Sign in to your account to continue.
           </p>
         </div>
 
         <form onSubmit={onSubmit} className="space-y-4">
-         
-          <div className="form-control">
-            <label className="label py-1">
-              <span className="label-text text-xs font-semibold text-base-content">
-                Email
-              </span>
+          <div>
+            <label className="mb-1.5 block text-xs font-semibold text-slate-800 dark:text-slate-200">
+              Email
             </label>
             <input
               name="email"
               type="email"
               placeholder="name@example.com"
               required
-              className="input input-bordered w-full bg-base-100 border-base-300 text-sm text-base-content placeholder:text-base-content/40 focus:outline-none focus:border-[#4F39F6] focus:ring-2 focus:ring-[#4F39F6]/20"
+              className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#4F39F6] focus:ring-2 focus:ring-[#4F39F6]/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-500"
             />
           </div>
 
-  
-          <div className="form-control">
-            <label className="label py-1">
-              <span className="label-text text-xs font-semibold text-base-content">
-                Password
-              </span>
+          <div>
+            <label className="mb-1.5 block text-xs font-semibold text-slate-800 dark:text-slate-200">
+              Password
             </label>
             <input
               name="password"
               type="password"
               placeholder="Enter your password"
               required
-              className="input input-bordered w-full bg-base-100 border-base-300 text-sm text-base-content placeholder:text-base-content/40 focus:outline-none focus:border-[#4F39F6] focus:ring-2 focus:ring-[#4F39F6]/20"
+              className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#4F39F6] focus:ring-2 focus:ring-[#4F39F6]/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-500"
             />
           </div>
-
- 
 
           <button
             type="submit"
             disabled={loading}
-            className="btn w-full mt-2 bg-[#4F39F6] hover:bg-[#4F39F6]/90 disabled:opacity-60 text-white border-none rounded-xl text-sm font-semibold shadow-sm transition-all"
+            className="mt-2 inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-xl bg-[#4F39F6] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#4F39F6]/25 transition-all hover:bg-[#4F39F6]/90 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "Logging in..." : "Login"}
           </button>
         </form>
 
- 
         <div className="relative my-5 flex items-center justify-center">
-          <div className="border-t border-base-300 w-full" />
-          <span className="px-3 text-xs text-base-content/50 bg-base-100 uppercase tracking-wider">
+          <div className="w-full border-t border-slate-200 dark:border-slate-800" />
+          <span className="bg-white px-3 text-xs uppercase tracking-wider text-slate-500 dark:bg-slate-900 dark:text-slate-400">
             or
           </span>
-          <div className="border-t border-base-300 w-full" />
+          <div className="w-full border-t border-slate-200 dark:border-slate-800" />
         </div>
 
-      
         <button
           type="button"
           onClick={handleGoogleSignIn}
-          className="w-full h-11 px-4 rounded-xl border border-base-300 bg-base-100 hover:bg-base-200/70 active:scale-[0.99] text-base-content text-sm font-semibold flex items-center justify-center gap-2.5 shadow-sm transition-all duration-200 cursor-pointer"
+          className="flex h-11 w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 shadow-sm transition-all duration-200 hover:bg-slate-100 active:scale-[0.99] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800"
         >
-          <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+          <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24">
             <path
               fill="#4285F4"
               d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.97z"
@@ -150,11 +142,11 @@ const LoginPage = () => {
           <span>Continue with Google</span>
         </button>
 
-        <p className="mt-6 text-center text-xs text-base-content/70">
-          Don&apos;t have an account?
+        <p className="mt-6 text-center text-xs text-slate-600 dark:text-slate-400">
+          Don&apos;t have an account?{" "}
           <Link
             href="/signup"
-            className="font-semibold text-[#4F39F6] hover:underline"
+            className="font-semibold text-[#4F39F6] hover:underline dark:text-indigo-400"
           >
             Sign up
           </Link>

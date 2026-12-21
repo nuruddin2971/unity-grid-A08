@@ -7,17 +7,17 @@ const API_URL = process.env.NEXT_PUBLIC_SERVER_URL;
 
 // Loading skeleton shown while events are loading
 const EventsSkeleton = () => (
-  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
     {[1, 2, 3].map((i) => (
       <div
         key={i}
-        className="card bg-base-200/60 border border-base-300 rounded-2xl overflow-hidden animate-pulse"
+        className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm animate-pulse dark:border-slate-800 dark:bg-slate-900/90"
       >
-        <div className="h-48 w-full bg-base-300" />
-        <div className="p-5 space-y-3">
-          <div className="h-4 w-1/3 bg-base-300 rounded" />
-          <div className="h-5 w-2/3 bg-base-300 rounded" />
-          <div className="h-4 w-full bg-base-300 rounded" />
+        <div className="aspect-[16/10] w-full bg-slate-200 dark:bg-slate-800" />
+        <div className="flex-1 space-y-3 p-5">
+          <div className="h-4 w-1/3 rounded bg-slate-200 dark:bg-slate-800" />
+          <div className="h-5 w-2/3 rounded bg-slate-200 dark:bg-slate-800" />
+          <div className="h-4 w-full rounded bg-slate-200 dark:bg-slate-800" />
         </div>
       </div>
     ))}
@@ -51,79 +51,79 @@ const EventsList = async () => {
 
   if (upcomingEvents.length === 0) {
     return (
-      <div className="alert bg-base-200 border border-base-300 rounded-2xl">
-        <span>No upcoming events found.</span>
+      <div className="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-10 text-center text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
+        No upcoming events found.
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
       {upcomingEvents.map((event) => (
-        <div
+        <article
           key={event._id}
-          className="card bg-base-200/60 border border-base-300 shadow-sm rounded-2xl overflow-hidden"
+          className="flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-indigo-500/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/90"
         >
-          <figure className="relative h-48 w-full bg-base-300">
-            {event.thumbnailUrl ? (
-              <Image
-                src={event.thumbnailUrl}
-                alt={event.title}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover"
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center text-sm text-base-content/60">
-                No Thumbnail
-              </div>
-            )}
-          </figure>
+          <div>
+            <figure className="relative aspect-[16/10] w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
+              {event.thumbnailUrl ? (
+                <Image
+                  src={event.thumbnailUrl}
+                  alt={event.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-indigo-100 via-slate-100 to-slate-200 text-xs font-medium text-slate-500 dark:from-indigo-950 dark:via-slate-900 dark:to-slate-900 dark:text-slate-400">
+                  No Thumbnail
+                </div>
+              )}
+            </figure>
 
-          <div className="card-body p-5 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="badge badge-primary badge-outline font-semibold">
+            <div className="p-5">
+              <div className="mb-2.5 flex items-center justify-between gap-2 text-xs">
+                <span className="rounded-md border border-[#4F39F6]/20 bg-[#4F39F6]/10 px-2.5 py-1 font-semibold text-[#4F39F6] dark:border-indigo-500/20 dark:bg-indigo-500/15 dark:text-indigo-300">
                   {event.eventType || "Event"}
                 </span>
-                <span className="text-xs text-base-content/70">
+                <span className="text-slate-500 dark:text-slate-400">
                   {new Date(event.eventDate).toLocaleDateString()}
                 </span>
               </div>
 
-              <h3 className="card-title text-lg font-bold line-clamp-1">
+              <h3 className="line-clamp-1 text-lg font-bold tracking-tight text-slate-900 dark:text-white">
                 {event.title}
               </h3>
 
-              <p className="text-sm text-base-content/75 mt-1">
+              <p className="mt-1.5 line-clamp-1 text-sm text-slate-600 dark:text-slate-400">
                 📍 {event.location}
               </p>
 
-              <p className="text-xs text-base-content/65 mt-1">
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                 🕒 {new Date(event.eventDate).toLocaleString()}
               </p>
 
               {event.description && (
-                <p className="text-sm text-base-content/80 mt-3 line-clamp-2">
+                <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                   {event.description}
                 </p>
               )}
             </div>
-
-            <div className="mt-4 pt-3 border-t border-base-300 flex items-center justify-between gap-2">
-              <span className="text-xs text-base-content/60 truncate">
-                {event.creatorEmail || "Community Host"}
-              </span>
-
-              <Link
-                href={`/viewEvent/${event._id}`}
-                className="btn btn-sm bg-[#4F39F6] hover:bg-[#4F39F6]/90 text-white border-none rounded-lg"
-              >
-                View Event
-              </Link>
-            </div>
           </div>
-        </div>
+
+          <div className="flex items-center justify-between gap-2 border-t border-slate-200 px-5 py-3.5 dark:border-slate-800">
+            <span className="truncate text-xs text-slate-500 dark:text-slate-400">
+              {event.creatorEmail || "Community Host"}
+            </span>
+
+            <Link
+              href={`/viewEvent/${event._id}`}
+              className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#4F39F6] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#4F39F6]/90"
+            >
+              View Event
+            </Link>
+          </div>
+        </article>
       ))}
     </div>
   );
@@ -131,15 +131,15 @@ const EventsList = async () => {
 
 const UpcomingEventsPage = () => {
   return (
-    <section className="min-h-screen bg-base-100 text-base-content py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+    <section className="min-h-screen bg-slate-50 py-12 px-4 text-slate-900 transition-colors sm:px-6 lg:px-8 dark:bg-slate-950 dark:text-slate-100">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5 dark:border-slate-800">
+          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
             Upcoming Events
           </h2>
           <Link
             href="/create-event"
-            className="btn bg-[#4F39F6] hover:bg-[#4F39F6]/90 text-white border-none rounded-xl"
+            className="inline-flex items-center justify-center rounded-xl bg-[#4F39F6] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#4F39F6]/25 transition-all hover:bg-[#4F39F6]/90"
           >
             + Create Event
           </Link>

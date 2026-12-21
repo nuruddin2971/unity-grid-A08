@@ -78,24 +78,24 @@ const SignUpPage = () => {
   };
 
   return (
-    <main className="min-h-screen w-full bg-base-200 flex flex-col items-center justify-center px-4 py-8 sm:px-6 lg:px-8">
-      {/* Brand Header */}
-      <div className="flex items-center gap-2.5 mb-5 sm:mb-6">
-        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-[#4F39F6] to-indigo-400 flex items-center justify-center text-white font-bold text-sm sm:text-base shadow-md">
+    <main className="flex min-h-screen w-full flex-col items-center justify-center bg-slate-50 px-4 py-8 text-slate-900 transition-colors sm:px-6 lg:px-8 dark:bg-slate-950 dark:text-slate-100">
+      {/* Brand Header (Matches Navbar & Login Logo Style) */}
+      <Link href="/" className="group mb-5 flex items-center gap-2.5 sm:mb-6">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-[#4F39F6] to-indigo-400 font-bold text-white shadow-md">
           UG
         </div>
-        <span className="font-extrabold text-lg sm:text-xl tracking-tight text-base-content">
+        <span className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           unity-grid
         </span>
-      </div>
+      </Link>
 
       {/* Responsive Card Container */}
-      <div className="w-full max-w-sm sm:max-w-md bg-base-100 border border-base-300 rounded-2xl shadow-lg p-5 sm:p-8">
-        <div className="mb-5 sm:mb-6 text-center">
-          <h1 className="text-xl sm:text-2xl font-bold text-base-content">
+      <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-5 shadow-lg sm:max-w-md sm:p-8 dark:border-slate-800 dark:bg-slate-900/90">
+        <div className="mb-5 text-center sm:mb-6">
+          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             Create an account
           </h1>
-          <p className="text-xs sm:text-sm text-base-content/70 mt-1">
+          <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-400">
             Enter your details below to get started.
           </p>
         </div>
@@ -106,66 +106,58 @@ const SignUpPage = () => {
           className="space-y-3.5 sm:space-y-4"
         >
           {/* Name */}
-          <div className="form-control">
-            <label className="label py-1">
-              <span className="label-text text-xs font-semibold text-base-content">
-                Name
-              </span>
+          <div>
+            <label className="mb-1.5 block text-xs font-semibold text-slate-800 dark:text-slate-200">
+              Name
             </label>
             <input
               name="name"
               type="text"
               placeholder="Full name"
               required
-              className="input input-bordered w-full h-10 sm:h-11 bg-base-100 border-base-300 text-sm text-base-content placeholder:text-base-content/40 focus:outline-none focus:border-[#4F39F6] focus:ring-2 focus:ring-[#4F39F6]/20"
+              className="h-10 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#4F39F6] focus:ring-2 focus:ring-[#4F39F6]/20 sm:h-11 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-500"
             />
           </div>
 
           {/* Email */}
-          <div className="form-control">
-            <label className="label py-1">
-              <span className="label-text text-xs font-semibold text-base-content">
-                Email
-              </span>
+          <div>
+            <label className="mb-1.5 block text-xs font-semibold text-slate-800 dark:text-slate-200">
+              Email
             </label>
             <input
               name="email"
               type="email"
               placeholder="name@example.com"
               required
-              className="input input-bordered w-full h-10 sm:h-11 bg-base-100 border-base-300 text-sm text-base-content placeholder:text-base-content/40 focus:outline-none focus:border-[#4F39F6] focus:ring-2 focus:ring-[#4F39F6]/20"
+              className="h-10 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#4F39F6] focus:ring-2 focus:ring-[#4F39F6]/20 sm:h-11 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-500"
             />
           </div>
 
           {/* Image URL */}
-          <div className="form-control">
-            <label className="label py-1">
-              <span className="label-text text-xs font-semibold text-base-content">
-                Image URL
-              </span>
+          <div>
+            <label className="mb-1.5 block text-xs font-semibold text-slate-800 dark:text-slate-200">
+              Image URL
             </label>
             <input
               name="image"
               type="url"
               placeholder="https://example.com/avatar.png"
               required
-              className="input input-bordered w-full h-10 sm:h-11 bg-base-100 border-base-300 text-sm text-base-content placeholder:text-base-content/40 focus:outline-none focus:border-[#4F39F6] focus:ring-2 focus:ring-[#4F39F6]/20"
+              className="h-10 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#4F39F6] focus:ring-2 focus:ring-[#4F39F6]/20 sm:h-11 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-500"
             />
           </div>
 
           {/* Password */}
-          <div className="form-control">
-            <label className="label py-1">
-              <span className="label-text text-xs font-semibold text-base-content">
-                Password
-              </span>
+          <div>
+            <label className="mb-1.5 block text-xs font-semibold text-slate-800 dark:text-slate-200">
+              Password
             </label>
             <input
               name="password"
               type="password"
               placeholder="Create a password"
               required
-              className="input input-bordered w-full h-10 sm:h-11 bg-base-100 border-base-300 text-sm text-base-content placeholder:text-base-content/40 focus:outline-none focus:border-[#4F39F6] focus:ring-2 focus:ring-[#4F39F6]/20"
+              className="h-10 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#4F39F6] focus:ring-2 focus:ring-[#4F39F6]/20 sm:h-11 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-500"
             />
           </div>
 
@@ -173,17 +165,17 @@ const SignUpPage = () => {
           <button
             type="submit"
             disabled={loading}
-            className="btn w-full h-10 sm:h-11 mt-2 bg-[#4F39F6] hover:bg-[#4F39F6]/90 disabled:opacity-60 text-white border-none rounded-xl text-sm font-semibold shadow-sm transition-all"
+            className="mt-2 inline-flex h-10 w-full cursor-pointer items-center justify-center rounded-xl bg-[#4F39F6] px-6 text-sm font-semibold text-white shadow-lg shadow-[#4F39F6]/25 transition-all hover:bg-[#4F39F6]/90 disabled:cursor-not-allowed disabled:opacity-60 sm:h-11"
           >
             {loading ? "Signing up..." : "Sign Up"}
           </button>
         </form>
 
-        <p className="mt-5 sm:mt-6 text-center text-xs text-base-content/70">
+        <p className="mt-5 text-center text-xs text-slate-600 sm:mt-6 dark:text-slate-400">
           Already have an account?{" "}
           <Link
             href="/login"
-            className="font-semibold text-[#4F39F6] hover:underline"
+            className="font-semibold text-[#4F39F6] hover:underline dark:text-indigo-400"
           >
             Log in
           </Link>

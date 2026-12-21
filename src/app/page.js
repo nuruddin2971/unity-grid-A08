@@ -21,25 +21,25 @@ export default async function HomePage() {
   const recentEvents = await getRecentEvents();
 
   return (
-    <div className="min-h-screen bg-base-100 text-base-content">
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       {/* 1. Banner Section */}
-      <section className="relative overflow-hidden py-20 lg:py-32 bg-gradient-to-b from-[#4F39F6]/10 via-transparent to-transparent">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#4F39F6]/10 text-[#4F39F6] text-xs font-semibold mb-6">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#4F39F6]/10 via-transparent to-transparent py-20 lg:py-32">
+        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#4F39F6]/10 px-3.5 py-1.5 text-xs font-semibold text-[#4F39F6] dark:bg-indigo-500/15 dark:text-indigo-300">
             ✨ Community & Social Development
           </div>
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight max-w-4xl mx-auto leading-tight">
+          <h1 className="mx-auto max-w-4xl text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-6xl dark:text-white">
             Empowering Communities Together with{" "}
             <span className="text-[#4F39F6]">unity-grid</span>
           </h1>
-          <p className="mt-6 text-lg sm:text-xl text-base-content/80 max-w-2xl mx-auto">
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-600 sm:text-xl dark:text-slate-400">
             Join hands to create, organize, and participate in local social
             service events and community drives.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               href="/upcoming-events"
-              className="px-6 py-3 rounded-xl bg-[#4F39F6] text-white font-medium hover:bg-[#4F39F6]/90 shadow-lg shadow-[#4F39F6]/25 transition-all"
+              className="rounded-xl bg-[#4F39F6] px-6 py-3 font-medium text-white shadow-lg shadow-[#4F39F6]/25 transition-all hover:bg-[#4F39F6]/90"
             >
               Explore Events
             </Link>
@@ -48,43 +48,49 @@ export default async function HomePage() {
       </section>
 
       {/* 2. Feature Section */}
-      <section className="py-20 bg-base-200/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold tracking-tight">
+      <section className="bg-slate-100/70 py-20 dark:bg-slate-900/50">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto mb-16 max-w-2xl text-center">
+            <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
               Platform Features
             </h2>
-            <p className="mt-2 text-base-content/70">
+            <p className="mt-2 text-base leading-relaxed text-slate-600 dark:text-slate-400">
               Discover what you can do on our platform.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-8 rounded-2xl bg-base-100 border border-base-200 shadow-sm">
-              <div className="w-12 h-12 rounded-xl bg-[#4F39F6]/10 text-[#4F39F6] flex items-center justify-center font-bold text-xl mb-6">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div className="flex h-full w-full flex-col rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#4F39F6]/10 text-xl font-bold text-[#4F39F6] dark:bg-indigo-500/15 dark:text-indigo-300">
                 📅
               </div>
-              <h3 className="text-xl font-semibold mb-2">Create Events</h3>
-              <p className="text-base-content/70 text-sm">
+              <h3 className="mb-2 text-xl font-semibold text-slate-900 dark:text-white">
+                Create Events
+              </h3>
+              <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 Easily schedule and publish social service events with
                 customized categories and details.
               </p>
             </div>
-            <div className="p-8 rounded-2xl bg-base-100 border border-base-200 shadow-sm">
-              <div className="w-12 h-12 rounded-xl bg-[#4F39F6]/10 text-[#4F39F6] flex items-center justify-center font-bold text-xl mb-6">
+            <div className="flex h-full w-full flex-col rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#4F39F6]/10 text-xl font-bold text-[#4F39F6] dark:bg-indigo-500/15 dark:text-indigo-300">
                 🤝
               </div>
-              <h3 className="text-xl font-semibold mb-2">Join & Participate</h3>
-              <p className="text-base-content/70 text-sm">
+              <h3 className="mb-2 text-xl font-semibold text-slate-900 dark:text-white">
+                Join & Participate
+              </h3>
+              <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 Browse through active community drives and sign up to contribute
                 your time.
               </p>
             </div>
-            <div className="p-8 rounded-2xl bg-base-100 border border-base-200 shadow-sm">
-              <div className="w-12 h-12 rounded-xl bg-[#4F39F6]/10 text-[#4F39F6] flex items-center justify-center font-bold text-xl mb-6">
+            <div className="flex h-full w-full flex-col rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#4F39F6]/10 text-xl font-bold text-[#4F39F6] dark:bg-indigo-500/15 dark:text-indigo-300">
                 🛠️
               </div>
-              <h3 className="text-xl font-semibold mb-2">Manage & Track</h3>
-              <p className="text-base-content/70 text-sm">
+              <h3 className="mb-2 text-xl font-semibold text-slate-900 dark:text-white">
+                Manage & Track
+              </h3>
+              <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 Keep track of events you have created or joined directly from
                 your profile dashboard.
               </p>
@@ -95,65 +101,65 @@ export default async function HomePage() {
 
       {/* 3. Recent Upcoming Events Section (Dynamic - .limit(6) from DB) */}
       <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 flex flex-col justify-between md:flex-row md:items-end">
             <div>
-              <h2 className="text-3xl font-bold tracking-tight">
+              <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
                 Recent Upcoming Events
               </h2>
-              <p className="mt-2 text-base-content/70">
+              <p className="mt-2 text-base leading-relaxed text-slate-600 dark:text-slate-400">
                 Latest community initiatives added recently.
               </p>
             </div>
             <Link
               href="/upcoming-events"
-              className="mt-4 md:mt-0 text-sm font-semibold text-[#4F39F6] hover:underline"
+              className="mt-4 text-sm font-semibold text-[#4F39F6] hover:underline md:mt-0 dark:text-indigo-400"
             >
               View All Events &rarr;
             </Link>
           </div>
 
           {recentEvents.length === 0 ? (
-            <div className="rounded-2xl border border-base-300 bg-base-200/40 p-10 text-center">
-              <p className="text-base-content/70 text-sm">
+            <div className="rounded-2xl border border-slate-200 bg-slate-100/60 p-10 text-center dark:border-slate-800 dark:bg-slate-900/60">
+              <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 No upcoming events found right now. Create one to get started!
               </p>
               <Link
                 href="/create-event"
-                className="inline-block mt-4 px-5 py-2.5 rounded-xl bg-[#4F39F6] text-white text-sm font-semibold hover:bg-[#4F39F6]/90"
+                className="mt-4 inline-block rounded-xl bg-[#4F39F6] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#4F39F6]/90"
               >
                 Create Event
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
               {recentEvents.map((event) => {
                 const eventId = event?._id || event?.id;
                 return (
                   <article
                     key={eventId}
-                    className="rounded-2xl bg-base-100 border border-base-200 overflow-hidden shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow"
+                    className="flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
                   >
                     <div>
-                      <div className="h-48 w-full bg-base-300 overflow-hidden">
+                      <div className="h-48 w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
                         {event?.thumbnailUrl ? (
                           <Image
-                            width={100}
-                            height={100}
+                            width={600}
+                            height={400}
                             src={event.thumbnailUrl}
                             alt={event?.title || "Event image"}
                             className="h-full w-full object-cover"
                           />
                         ) : (
-                          <div className="h-full w-full flex items-center justify-center text-xs text-base-content/60">
+                          <div className="flex h-full w-full items-center justify-center text-xs text-slate-500 dark:text-slate-400">
                             No Thumbnail
                           </div>
                         )}
                       </div>
 
                       <div className="p-6">
-                        <div className="flex items-center justify-between gap-2 text-xs text-base-content/65 mb-2">
-                          <span className="px-2.5 py-1 rounded-md bg-[#4F39F6]/10 text-[#4F39F6] font-semibold">
+                        <div className="mb-2 flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                          <span className="rounded-md bg-[#4F39F6]/10 px-2.5 py-1 font-semibold text-[#4F39F6] dark:bg-indigo-500/15 dark:text-indigo-300">
                             {event?.eventType || "Community"}
                           </span>
                           <span>
@@ -163,12 +169,12 @@ export default async function HomePage() {
                           </span>
                         </div>
 
-                        <h3 className="text-lg font-bold text-base-content line-clamp-1">
+                        <h3 className="line-clamp-1 text-lg font-bold text-slate-900 dark:text-white">
                           {event?.title || "Untitled Event"}
                         </h3>
 
                         {event?.location && (
-                          <p className="text-xs text-base-content/70 mt-1.5 line-clamp-1">
+                          <p className="mt-1.5 line-clamp-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                             📍 {event.location}
                           </p>
                         )}
@@ -178,7 +184,7 @@ export default async function HomePage() {
                     <div className="p-6 pt-0">
                       <Link
                         href={`/viewEvent/${eventId}`}
-                        className="w-full py-2.5 px-4 rounded-xl bg-[#4F39F6] hover:bg-[#4F39F6]/90 text-white text-sm font-semibold inline-flex items-center justify-center transition-colors"
+                        className="inline-flex w-full items-center justify-center rounded-xl bg-[#4F39F6] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#4F39F6]/90"
                       >
                         View Event
                       </Link>
@@ -192,27 +198,18 @@ export default async function HomePage() {
       </section>
 
       {/* 4. Gallery Section (Static Photos) */}
-      <section className="py-20 bg-base-200/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold tracking-tight">
+      <section className="bg-slate-100/70 py-20 dark:bg-slate-900/50">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto mb-16 max-w-2xl text-center">
+            <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
               Community Gallery
             </h2>
-            <p className="mt-2 text-base-content/70">
+            <p className="mt-2 text-base leading-relaxed text-slate-600 dark:text-slate-400">
               Moments captured from our community service initiatives.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="h-64 rounded-2xl bg-base-300 shadow-sm overflow-hidden">
-              <Image
-                width={600}
-                height={400}
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTKY40oifLlgrXpqKbSSSMnzc8A8HZO07jZbfsptUfjg&s=10"
-                alt="Tree Plantation Drive"
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <div className="h-64 rounded-2xl bg-base-300 shadow-sm overflow-hidden">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="h-64 w-full overflow-hidden rounded-2xl bg-slate-200 shadow-sm dark:bg-slate-800">
               <Image
                 width={600}
                 height={400}
@@ -221,7 +218,7 @@ export default async function HomePage() {
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="h-64 rounded-2xl bg-base-300 shadow-sm overflow-hidden">
+            <div className="h-64 w-full overflow-hidden rounded-2xl bg-slate-200 shadow-sm dark:bg-slate-800">
               <Image
                 width={600}
                 height={400}
@@ -230,7 +227,7 @@ export default async function HomePage() {
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="h-64 rounded-2xl bg-base-300 shadow-sm overflow-hidden">
+            <div className="h-64 w-full overflow-hidden rounded-2xl bg-slate-200 shadow-sm dark:bg-slate-800">
               <Image
                 width={600}
                 height={400}
@@ -245,29 +242,46 @@ export default async function HomePage() {
 
       {/* 5. Newsletter Section (Design Only, No Functionality) */}
       <section className="py-20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-gradient-to-tr from-[#4F39F6] to-indigo-500 p-8 sm:p-12 text-center relative overflow-hidden shadow-xl text-white">
-            <div className="relative z-10 max-w-xl mx-auto">
-              <h2 className="text-3xl font-bold tracking-tight mb-3">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-tr from-[#4F39F6] to-indigo-500 p-8 text-center text-white shadow-xl sm:p-12">
+            <div className="relative z-10 mx-auto max-w-xl">
+              <h2 className="mb-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
                 Stay Updated with unity-grid
               </h2>
-              <p className="text-white/80 text-sm sm:text-base mb-8">
+              <p className="mb-8 text-sm leading-relaxed text-white/80 sm:text-base">
                 Subscribe to receive regular updates about upcoming community
                 development programs.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <div className="flex flex-col justify-center gap-3 sm:flex-row">
                 <input
                   type="email"
                   placeholder="Enter your email address"
-                  className="px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/60 focus:outline-none w-full sm:w-80"
+                  className="w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder-white/60 focus:outline-none sm:w-80"
                   disabled
                 />
                 <button
                   type="button"
-                  className="px-6 py-3 rounded-xl bg-white text-[#4F39F6] font-semibold hover:bg-white/90 transition-all shadow-md"
+                  className="rounded-xl bg-white px-6 py-3 font-semibold text-[#4F39F6] shadow-md transition-all hover:bg-white/90"
                 >
                   Subscribe
                 </button>
+              </div>
+              <div className="mt-6 flex justify-center">
+                <a
+                  href="https://x.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Follow on X"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white transition hover:bg-white/20"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    className="h-4 w-4 fill-current"
+                  >
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </a>
               </div>
             </div>
           </div>

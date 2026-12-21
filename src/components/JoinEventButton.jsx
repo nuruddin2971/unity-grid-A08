@@ -33,7 +33,7 @@ export default function JoinEventButton({ eventId, userEmail, isJoined }) {
         throw new Error(data?.message || "Failed to join event");
       }
 
-      router.refresh(); // members list আপডেট হবে
+      router.refresh();
     } catch (err) {
       setError(err.message);
     } finally {
@@ -42,15 +42,24 @@ export default function JoinEventButton({ eventId, userEmail, isJoined }) {
   };
 
   return (
-    <div className="shrink-0 flex flex-col items-end gap-1">
+    <div className="flex shrink-0 flex-col items-end gap-1.5">
       <button
+        type="button"
         onClick={handleJoin}
         disabled={loading || isJoined}
-        className="btn px-6 h-11 rounded-xl bg-[#4F39F6] hover:bg-[#4F39F6]/90 text-white border-none font-semibold text-sm inline-flex items-center justify-center disabled:opacity-60"
+        className={`inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F39F6] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950 cursor-pointer disabled:cursor-not-allowed ${
+          isJoined
+            ? "border border-emerald-500/30 bg-emerald-500/15 text-emerald-600 dark:text-emerald-300"
+            : "bg-[#4F39F6] text-white hover:bg-[#4F39F6]/90 disabled:opacity-60 disabled:hover:bg-[#4F39F6]"
+        }`}
       >
         {isJoined ? "Joined" : loading ? "Joining..." : "Join Event Now"}
       </button>
-      {error && <p className="text-xs text-red-500">{error}</p>}
+      {error && (
+        <p className="text-xs font-medium text-rose-600 dark:text-rose-400">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

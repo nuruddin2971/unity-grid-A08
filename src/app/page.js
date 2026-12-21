@@ -7,9 +7,7 @@ const API_URL = process.env.NEXT_PUBLIC_SERVER_URL;
 async function getRecentEvents() {
   if (!API_URL) return [];
   try {
-    const res = await fetch(`${API_URL}/recent-events`, {
-      cache: "no-store",
-    });
+    const res = await fetch(`${API_URL}/recent-events`);
     if (!res.ok) return [];
     const event = await res.json();
     return Array.isArray(event) ? event.slice(0, 6) : [];
@@ -205,10 +203,42 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="h-64 rounded-2xl bg-base-300 shadow-sm"></div>
-            <div className="h-64 rounded-2xl bg-base-300 shadow-sm"></div>
-            <div className="h-64 rounded-2xl bg-base-300 shadow-sm"></div>
-            <div className="h-64 rounded-2xl bg-base-300 shadow-sm"></div>
+            <div className="h-64 rounded-2xl bg-base-300 shadow-sm overflow-hidden">
+              <Image
+                width={600}
+                height={400}
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTKY40oifLlgrXpqKbSSSMnzc8A8HZO07jZbfsptUfjg&s=10"
+                alt="Tree Plantation Drive"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="h-64 rounded-2xl bg-base-300 shadow-sm overflow-hidden">
+              <Image
+                width={600}
+                height={400}
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgnQrCNrv9j8HcKa5eCp4JWCNRfXomD-mJp8YtAJiAyA&s=10"
+                alt="Neighborhood Clean-Up"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="h-64 rounded-2xl bg-base-300 shadow-sm overflow-hidden">
+              <Image
+                width={600}
+                height={400}
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnJBS6tT570c1LkfbD_2JsLG4JniynCaubRdsWylNutw&s=10"
+                alt="Community Food Support"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="h-64 rounded-2xl bg-base-300 shadow-sm overflow-hidden">
+              <Image
+                width={600}
+                height={400}
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjDUJS4DNu_G9zkIBdpHQ7tHjVwvTZY5dBzFLnETxPyg&s=10"
+                alt="Youth Education & Volunteering"
+                className="h-full w-full object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>

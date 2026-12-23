@@ -1,5 +1,6 @@
 "use client";
 import { authClient } from "@/lib/auth-client";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
@@ -44,9 +45,15 @@ const ManageEventsPage = () => {
     };
 
     try {
+      const token = await getTokenFromClient();
+      console.log(token);
+
       const res = await fetch(`${API_URL}/events/${editing._id}`, {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          authorization: `Bearer ${token}`,
+        },
         body: JSON.stringify(body),
       });
       if (!res.ok) throw new Error("Update failed");

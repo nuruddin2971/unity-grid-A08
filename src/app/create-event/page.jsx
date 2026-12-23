@@ -1,9 +1,12 @@
 "use client";
 import { authClient } from "@/lib/auth-client";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
+
+const API_URL = process.env.NEXT_PUBLIC_SERVER_URL;
 
 const initialForm = {
   title: "",
@@ -64,10 +67,13 @@ const CreateEventPage = () => {
         createdAt: new Date().toISOString(),
       };
 
-      const res = await fetch("http://localhost:8000/create-event", {
+      const token = await getTokenFromClient();
+
+      const res = await fetch(`${API_URL}/create-event`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(payload),
       });

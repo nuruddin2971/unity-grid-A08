@@ -2,6 +2,7 @@ import React, { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { connection } from "next/server";
+import { getTokenFromServer } from "@/lib/getTokenFromServer";
 
 const API_URL = process.env.NEXT_PUBLIC_SERVER_URL;
 
@@ -28,16 +29,16 @@ const EventsSkeleton = () => (
 const EventsList = async () => {
   // Tell Next.js: render this at request time, not at build time
   await connection();
-
   let upcomingEvents = [];
 
   try {
-    const res = await fetch(`${API_URL}/create-event`, {
-      next: { revalidate: 10 },
-    });
+    
+    const res = await fetch(`${API_URL}/events`);
+    // console.log(res);
 
     if (res.ok) {
       const data = await res.json();
+      // console.log(data);
       const allEvents = Array.isArray(data) ? data : [];
       const now = new Date();
 

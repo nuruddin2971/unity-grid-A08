@@ -2,7 +2,6 @@ import React, { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { connection } from "next/server";
-import { getTokenFromServer } from "@/lib/getTokenFromServer";
 
 const API_URL = process.env.NEXT_PUBLIC_SERVER_URL;
 

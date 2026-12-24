@@ -11,6 +11,7 @@ const ManageEventsPage = () => {
   const userEmail = session?.user?.email;
   const [events, setEvents] = useState([]);
   const [editing, setEditing] = useState(null);
+  const [loadingEvents, setLoadingEvents] = useState(true);
 
   // ------------- Delete ------------
   const handleDelete = async (id) => {
@@ -67,6 +68,8 @@ const ManageEventsPage = () => {
     } catch (err) {
       console.error(err);
       alert("Failed to update the event");
+    } finally{
+      setLoadingEvents(false)
     }
   };
 
@@ -134,16 +137,16 @@ const ManageEventsPage = () => {
         </div>
 
         {/* Empty State */}
-        {events.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-12 text-center dark:border-slate-800 dark:bg-slate-900/50">
-            <p className="text-base font-medium text-slate-800 dark:text-slate-300">
-              No events found.
-            </p>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-500">
-              Events you create will appear here for editing or deletion.
-            </p>
-          </div>
-        )}
+        {!loadingEvents && events.length === 0 &&(
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-12 text-center dark:border-slate-800 dark:bg-slate-900/50">
+              <p className="text-base font-medium text-slate-800 dark:text-slate-300">
+                No events found.
+              </p>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-500">
+                Events you create will appear here for editing or deletion.
+              </p>
+            </div>
+          )}
 
         {/* Events Grid */}
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">

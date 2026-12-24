@@ -17,12 +17,90 @@ const initialForm = {
   description: "",
 };
 
+const CreateEventSkeleton = () => (
+  <section className="min-h-screen bg-slate-50 px-4 py-12 text-slate-900 transition-colors sm:px-6 lg:px-8 dark:bg-slate-950 dark:text-slate-100">
+    <div className="mx-auto max-w-3xl animate-pulse">
+      {/* Back to Home Link */}
+      <div className="mb-6">
+        <div className="h-5 w-28 rounded bg-slate-200 dark:bg-slate-800" />
+      </div>
+
+      {/* Page Header */}
+      <div className="mb-8">
+        <div className="mb-3 h-6 w-36 rounded-full bg-slate-200 dark:bg-slate-800" />
+        <div className="h-10 w-52 rounded-xl bg-slate-200 sm:h-11 dark:bg-slate-800" />
+        <div className="mt-2 space-y-2">
+          <div className="h-4 w-full rounded bg-slate-200 dark:bg-slate-800" />
+          <div className="h-4 w-2/3 rounded bg-slate-200 dark:bg-slate-800" />
+        </div>
+      </div>
+
+      {/* Form Card UI */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900/90">
+        <div className="space-y-6">
+          {/* Event Title */}
+          <div>
+            <div className="mb-2 h-4 w-24 rounded bg-slate-200 dark:bg-slate-800" />
+            <div className="h-[42px] w-full rounded-xl bg-slate-200 dark:bg-slate-800" />
+          </div>
+
+          {/* Event Type & Date */}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <div className="mb-2 h-4 w-24 rounded bg-slate-200 dark:bg-slate-800" />
+              <div className="h-[42px] w-full rounded-xl bg-slate-200 dark:bg-slate-800" />
+            </div>
+            <div>
+              <div className="mb-2 h-4 w-24 rounded bg-slate-200 dark:bg-slate-800" />
+              <div className="h-[42px] w-full rounded-xl bg-slate-200 dark:bg-slate-800" />
+            </div>
+          </div>
+
+          {/* Location & Thumbnail URL */}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <div className="mb-2 h-4 w-20 rounded bg-slate-200 dark:bg-slate-800" />
+              <div className="h-[42px] w-full rounded-xl bg-slate-200 dark:bg-slate-800" />
+            </div>
+            <div>
+              <div className="mb-2 h-4 w-36 rounded bg-slate-200 dark:bg-slate-800" />
+              <div className="h-[42px] w-full rounded-xl bg-slate-200 dark:bg-slate-800" />
+            </div>
+          </div>
+
+          {/* Description */}
+          <div>
+            <div className="mb-2 h-4 w-24 rounded bg-slate-200 dark:bg-slate-800" />
+            <div className="h-[140px] w-full rounded-xl bg-slate-200 dark:bg-slate-800" />
+          </div>
+
+          {/* Creator Email */}
+          <div>
+            <div className="mb-2 h-4 w-28 rounded bg-slate-200 dark:bg-slate-800" />
+            <div className="h-[42px] w-full rounded-xl bg-slate-200 dark:bg-slate-800" />
+          </div>
+
+          {/* Action Buttons */}
+          <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
+            <div className="h-[44px] w-full rounded-xl bg-slate-200 sm:w-auto dark:bg-slate-800" />
+            <div className="h-[44px] w-full rounded-xl bg-slate-200 dark:bg-slate-800" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
 const CreateEventPage = () => {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
   const [form, setForm] = useState(initialForm);
   const [loading, setLoading] = useState(false);
+
+  if (isPending) {
+    return <CreateEventSkeleton />;
+  }
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -84,7 +162,6 @@ const CreateEventPage = () => {
         throw new Error(data.message || "Failed to create event.");
       }
 
-      // Replace the loading toast with a success toast
       toast.success("Event created successfully!", { id: toastId });
       setForm(initialForm);
 
@@ -92,7 +169,6 @@ const CreateEventPage = () => {
         router.push("/upcoming-events");
       }, 1000);
     } catch (err) {
-      // Replace the loading toast with an error toast
       toast.error(err.message || "Something went wrong.", { id: toastId });
     } finally {
       setLoading(false);
